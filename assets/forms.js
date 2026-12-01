@@ -29,6 +29,10 @@
     .otm-frame b{font-size:17px;line-height:1.4}
     .otm-frame code{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.04em;color:#a3261c}
     .otm-frame small{font-size:13px;line-height:1.5;color:#5a4634}
+    .otm-tel{border-style:solid;border-color:rgba(35,24,17,.18);gap:14px}
+    .otm-num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,8vw,44px);line-height:1;color:#a3261c;text-decoration:none;letter-spacing:.01em}
+    .otm-call{align-self:center;display:inline-block;padding:14px 30px;background:#a3261c;color:#f4e9d0;text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+    .otm-soon{font-style:italic;opacity:.8}
     .otm-x{position:absolute;right:14px;top:12px;width:38px;height:38px;font-size:20px;line-height:38px;color:#231811;background:none;border:0;cursor:pointer}`;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const m = document.createElement('div');
@@ -37,11 +41,12 @@
       <button type="button" class="otm-x" aria-label="${en ? 'Close' : 'Schließen'}">✕</button>
       <div class="otm-k">${en ? 'Reservation' : 'Reservierung'}</div>
       <h2>${en ? 'Book a table' : 'Tisch reservieren'}</h2>
-      <div class="otm-logo" aria-label="OpenTable"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#da3743" stroke-width="7"/><circle cx="17" cy="17" r="3.2" fill="#da3743"/></svg>OpenTable</div>
-      <div class="otm-frame">
-        <b>${en ? 'The OpenTable booking will be shown here.' : 'Hier wird die Reservierung über OpenTable angezeigt.'}</b>
-        <code>iframe / ${en ? 'interface' : 'Schnittstelle'} / ${en ? 'link' : 'Verlinkung'}</code>
-        <small>${en ? 'Placeholder – activated as soon as the restaurant’s OpenTable account is set up.' : 'Platzhalter – wird aktiviert, sobald das OpenTable-Konto des Restaurants eingerichtet ist.'}</small>
+      <div class="otm-frame otm-tel">
+        <b>${en ? 'Simply give us a call – we will gladly reserve your table.' : 'Rufen Sie uns einfach an – wir reservieren Ihren Tisch gern.'}</b>
+        <a class="otm-num" href="tel:${(C.phone || '').replace(/[^\d+]/g, '')}">${C.phoneDisplay || C.phone || ''}</a>
+        <a class="otm-call" href="tel:${(C.phone || '').replace(/[^\d+]/g, '')}">${en ? 'Call now' : 'Jetzt anrufen'}</a>
+        <small>${en ? 'Lunch Mon – Fri 11 am – 2:30 pm · Evenings Mon – Sat 5 – 10:30 pm · Sunday 11 am – 10:30 pm' : 'Mittag Mo – Fr 11:00 – 14:30 · Abends Mo – Sa 17:00 – 22:30 · Sonntag 11:00 – 22:30 Uhr'}</small>
+        <small class="otm-soon">${en ? 'Online booking via OpenTable coming soon.' : 'Online-Reservierung über OpenTable folgt in Kürze.'}</small>
       </div>
     </div>`;
     const mount = () => document.body.appendChild(m);

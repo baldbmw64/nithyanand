@@ -383,7 +383,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
     <p class="script">Eine kulinarische Reise<br>von Frankfurt nach Udupi.</p>
     <div class="actions">
       <a href="#kueste" class="btn btn-gold">Reise starten <svg><use href="#i-plane" transform="rotate(90 12 12)"/></svg></a>
-      <div class="meta"><b>Heute geöffnet</b><br><span id="heroHours">Di – So · 17:30 – 23:00</span></div>
+      <div class="meta"><b>Heute geöffnet</b><br><span id="heroHours">Mo – Sa · 17:00 – 22:30</span></div>
     </div>
   </div>
 
@@ -410,7 +410,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
           <text font-family="Oswald" font-size="12" letter-spacing="3" fill="#3a2a1c"><textPath href="#sealc">NITHYANAND · UDUPI · NITHYANAND ·</textPath></text>
           <use href="#i-palm" x="38" y="36" width="44" height="44" color="#3a2a1c"/>
         </svg>
-        <div><small>BOARDING</small><b>17:30</b></div>
+        <div><small>BOARDING</small><b>17:00</b></div>
         <svg class="barcode" id="barcode" preserveAspectRatio="none" viewBox="0 0 120 56"></svg>
       </div>
     </div>
@@ -526,7 +526,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
         <p class="st-text">Setzen Sie sich an unseren Tisch. Die Reise ist kurz – der Geschmack bleibt lange.</p>
         <div class="actions">
           <a href="#" class="btn btn-solid" data-reserve data-reserve-only>Platz nehmen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-          <a href="tel:+4915221878417" class="btn btn-gold">Anrufen</a>
+          <a href="tel:+496948002762" class="btn btn-gold">Anrufen</a>
         </div>
       </div>
       <div class="rv d2" style="position:relative">
@@ -541,7 +541,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
           <div class="row"><svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 0-3 3-3 6s1 4 3 4v10"/></svg>
             <div><h4>Mittagstisch</h4><p>Mo – Fr · 11:00 – 14:30 Uhr</p></div></div>
           <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><h4>Abends</h4><p>Di – So · 17:30 – 23:00 Uhr</p><span class="open-now" id="openNow">…</span></div></div>
+            <div><h4>Abends</h4><p>Mo – Sa · 17:00 – 22:30 Uhr<br>Sonntag durchgehend · 11:00 – 22:30 Uhr</p><span class="open-now" id="openNow">…</span></div></div>
         </div>
       </div>
     </div>
@@ -575,7 +575,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
     <div><img src="assets/logo.png" alt="nithyanand"><p>spice. life. curry.<br>Südindische Küche aus Udupi – mitten in Frankfurt.</p></div>
     <div><h5>Besuchen</h5><p>Launhardtstraße 2–4<br>60314 Frankfurt</p></div>
     <div><h5>Entdecken</h5><a href="speisekarte.html">Speisekarte</a><a href="catering.html">Catering</a><a href="feste.html">Feste & Events</a><a href="#frankfurt" data-reserve>Reservieren</a></div>
-    <div><h5>Folgen</h5><a href="#">Instagram</a><a href="#">Google</a><a href="#">TripAdvisor</a></div>
+    <div><h5>Folgen</h5><a href="https://www.instagram.com/nithyanand_frankfurt" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nithya.eat" target="_blank" rel="noopener">TikTok</a><a href="https://maps.app.goo.gl/R9MMMbuoKxwE76N27" target="_blank" rel="noopener">Google Maps</a></div>
   </div>
   <div class="legal"><span>© 2026 Nithyanand · Frankfurt am Main</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
 </footer>
@@ -621,11 +621,12 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
   const day = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
   const lunch = day >= 1 && day <= 5 && mins >= 660 && mins < 870;
-  const dinner = day !== 1 && mins >= 1050 && mins < 1380;
+  const dinner = day >= 1 && day <= 6 && mins >= 1020 && mins < 1350;
+  const sunday = day === 0 && mins >= 660 && mins < 1350;
   const openEl = $('#openNow');
-  if (lunch || dinner) openEl.textContent = 'Jetzt geöffnet';
+  if (lunch || dinner || sunday) openEl.textContent = 'Jetzt geöffnet';
   else { openEl.textContent = 'Gerade geschlossen'; openEl.classList.add('closed'); }
-  if (day === 1) { $('.hero .meta b').textContent = 'Heute Mittagstisch'; $('#heroHours').textContent = '11:00 – 14:30 Uhr'; }
+  if (day === 0) $('#heroHours').textContent = 'Sonntag · 11:00 – 22:30';
 
   /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
@@ -691,7 +692,7 @@ footer{background:#081a1c;color:rgba(239,230,207,.7);padding:70px clamp(20px,5vw
   document.fonts && document.fonts.ready.then(build);
 })();
 </script>
-<script src="assets/config.js?v=4"></script>
-<script src="assets/forms.js?v=4"></script>
+<script src="assets/config.js?v=5"></script>
+<script src="assets/forms.js?v=5"></script>
 </body>
 </html>

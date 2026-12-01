@@ -12,9 +12,9 @@
   document.querySelectorAll('[data-phone]').forEach(a => { if (C.phone) a.textContent = C.phoneDisplay || C.phone; });
   document.querySelectorAll('[data-phone-row]').forEach(r => { if (!C.phone) r.style.display = 'none'; });
 
-  /* Reservieren-Links: auf externes System (OpenTable) zeigen, sobald hinterlegt –
-     bis dahin öffnet sich ein Pop-up mit Platzhalter für die OpenTable-Einbindung */
-  if (C.reserveUrl) {
+  /* Reservieren: 1) OpenTable-Widget (C.openTableRid) – lädt erst nach Einwilligung (Cookie-Banner),
+     2) sonst externer Link (C.reserveUrl), 3) sonst Telefon-Reservierung im Pop-up */
+  if (C.reserveUrl && !C.openTableRid) {
     document.querySelectorAll('[data-reserve]').forEach(a => { a.href = C.reserveUrl; a.target = '_blank'; a.rel = 'noopener'; });
   } else {
     const css = `
@@ -33,6 +33,10 @@
     .otm-num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,8vw,44px);line-height:1;color:#a3261c;text-decoration:none;letter-spacing:.01em}
     .otm-call{align-self:center;display:inline-block;padding:14px 30px;background:#a3261c;color:#f4e9d0;text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
     .otm-soon{font-style:italic;opacity:.8}
+    .otm-frame small a{color:#a3261c}
+    .otm-load{margin-top:6px}
+    .otm-ot{margin-top:22px;min-height:300px;display:flex;justify-content:center}
+    .otm-alt{margin-top:16px;font-size:14px;color:#5a4634}.otm-alt a{color:#a3261c;font-weight:500}
     .otm-x{position:absolute;right:14px;top:12px;width:38px;height:38px;font-size:20px;line-height:38px;color:#231811;background:none;border:0;cursor:pointer}`;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const m = document.createElement('div');
@@ -41,21 +45,47 @@
       <button type="button" class="otm-x" aria-label="${en ? 'Close' : 'Schließen'}">✕</button>
       <div class="otm-k">${en ? 'Reservation' : 'Reservierung'}</div>
       <h2>${en ? 'Book a table' : 'Tisch reservieren'}</h2>
-      <div class="otm-frame otm-tel">
-        <b>${en ? 'Simply give us a call – we will gladly reserve your table.' : 'Rufen Sie uns einfach an – wir reservieren Ihren Tisch gern.'}</b>
-        <a class="otm-num" href="tel:${(C.phone || '').replace(/[^\d+]/g, '')}">${C.phoneDisplay || C.phone || ''}</a>
-        <a class="otm-call" href="tel:${(C.phone || '').replace(/[^\d+]/g, '')}">${en ? 'Call now' : 'Jetzt anrufen'}</a>
-        <small>${en ? 'Lunch Mon – Fri 11 am – 2:30 pm · Evenings Mon – Sat 5 – 10:30 pm · Sunday 11 am – 10:30 pm' : 'Mittag Mo – Fr 11:00 – 14:30 · Abends Mo – Sa 17:00 – 22:30 · Sonntag 11:00 – 22:30 Uhr'}</small>
-        <small class="otm-soon">${en ? 'Online booking via OpenTable coming soon.' : 'Online-Reservierung über OpenTable folgt in Kürze.'}</small>
-      </div>
+      <div class="otm-body"></div>
     </div>`;
+
+    const telHref = 'tel:' + (C.phone || '').replace(/[^\d+]/g, '');
+    const hours = en ? 'Lunch Mon – Fri 11 am – 2:30 pm · Evenings Mon – Sat 5 – 10:30 pm · Sunday 11 am – 10:30 pm' : 'Mittag Mo – Fr 11:00 – 14:30 · Abends Mo – Sa 17:00 – 22:30 · Sonntag 11:00 – 22:30 Uhr';
+    const phoneBlock = () => `<div class="otm-frame otm-tel">
+        <b>${en ? 'Simply give us a call – we will gladly reserve your table.' : 'Rufen Sie uns einfach an – wir reservieren Ihren Tisch gern.'}</b>
+        <a class="otm-num" href="${telHref}">${C.phoneDisplay || C.phone || ''}</a>
+        <a class="otm-call" href="${telHref}">${en ? 'Call now' : 'Jetzt anrufen'}</a>
+        <small>${hours}</small>
+        <small class="otm-soon">${en ? 'Online booking via OpenTable coming soon.' : 'Online-Reservierung über OpenTable folgt in Kürze.'}</small>
+      </div>`;
+    const otConsentBlock = () => `<div class="otm-frame">
+        <div class="otm-logo" aria-label="OpenTable"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#da3743" stroke-width="7"/><circle cx="17" cy="17" r="3.2" fill="#da3743"/></svg>OpenTable</div>
+        <b>${en ? 'Our online booking is provided by OpenTable.' : 'Unsere Online-Reservierung läuft über OpenTable.'}</b>
+        <small>${en ? 'When you load it, data (incl. your IP address) is sent to OpenTable and cookies are set; data may be transferred to the USA. Details in our <a href="datenschutz.html#opentable">privacy policy</a>.' : 'Beim Laden werden Daten (u. a. Ihre IP-Adresse) an OpenTable übertragen und Cookies gesetzt; eine Übermittlung in die USA ist möglich. Mehr dazu in der <a href="datenschutz.html#opentable">Datenschutzerklärung</a>.'}</small>
+        <button type="button" class="otm-call otm-load" style="border:0;cursor:pointer">${en ? 'Load OpenTable' : 'OpenTable laden'}</button>
+      </div>
+      <p class="otm-alt">${en ? 'Or call us' : 'Oder telefonisch'}: <a href="${telHref}">${C.phoneDisplay || C.phone || ''}</a></p>`;
+    const otWidgetBlock = () => `<div class="otm-ot"></div>
+      <p class="otm-alt">${en ? 'Or call us' : 'Oder telefonisch'}: <a href="${telHref}">${C.phoneDisplay || C.phone || ''}</a></p>`;
+    const loadWidget = (host) => {
+      const sc = document.createElement('script');
+      sc.src = `https://www.opentable.de/widget/reservation/loader?rid=${encodeURIComponent(C.openTableRid)}&type=standard&theme=standard&color=1&dark=false&iframe=true&domain=de&lang=${en ? 'en-GB' : 'de-DE'}&newtab=false&ot_source=Restaurant%20website`;
+      host.appendChild(sc);
+    };
+    const render = () => {
+      const body = m.querySelector('.otm-body');
+      if (!C.openTableRid) { body.innerHTML = phoneBlock(); return; }
+      const ok = window.NYConsent && NYConsent.has('opentable');
+      body.innerHTML = ok ? otWidgetBlock() : otConsentBlock();
+      if (ok) loadWidget(body.querySelector('.otm-ot'));
+    };
     const mount = () => document.body.appendChild(m);
     document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
     let last;
-    const open = () => { last = document.activeElement; m.classList.add('open'); document.documentElement.style.overflow = 'hidden'; const nav = document.querySelector('.nav.open'); if (nav) nav.classList.remove('open'); setTimeout(() => m.querySelector('.otm-x').focus(), 30); };
+    const open = () => { render(); last = document.activeElement; m.classList.add('open'); document.documentElement.style.overflow = 'hidden'; const nav = document.querySelector('.nav.open'); if (nav) nav.classList.remove('open'); setTimeout(() => m.querySelector('.otm-x').focus(), 30); };
     const close = () => { m.classList.remove('open'); document.documentElement.style.overflow = ''; if (last) last.focus(); };
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-reserve]'); if (a) { e.preventDefault(); open(); return; }
+      if (e.target.closest('.otm-load')) { if (window.NYConsent) NYConsent.grant('opentable'); render(); return; }
       if (e.target === m || e.target.closest('.otm-x')) close();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });

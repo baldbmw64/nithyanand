@@ -11,4 +11,7 @@ window.NY_CONFIG = {
   /* Link zur Tischreservierung (z. B. OpenTable-Seite des Restaurants).
      Leer = „Reservieren“ springt zu Adresse & Öffnungszeiten auf der Startseite. */
   reserveUrl: '',
+  /* OpenTable-Restaurant-ID (rid, Zahl aus dem OpenTable-Widget-Code). Gesetzt = Reservierungs-Pop-up
+     zeigt das OpenTable-Widget – erst nach Einwilligung im Cookie-Banner. Leer = Telefon-Reservierung. */
+  openTableRid: '',
 };

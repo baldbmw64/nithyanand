@@ -397,7 +397,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--gold
           <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"><small data-err="name"></small></label>
           <label class="field"><span>Telefon</span><input type="tel" name="tel" autocomplete="tel"></label>
           <label class="field full"><span>E-Mail</span><input type="email" name="email" autocomplete="email"><small data-err="email"></small></label>
-          <label class="consent full"><input type="checkbox" name="dsgvo"><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="datenschutz.html" target="_blank" style="text-decoration:underline">Datenschutzerklärung</a>.</span></label>
+          <label class="consent full"><input type="checkbox" name="dsgvo"><span>Ich bin einverstanden, dass meine Angaben – einschließlich Angaben zu Allergien – zur Bearbeitung der Anfrage verarbeitet und dafür über den Dienst Web3Forms per E-Mail an Nithyanand übermittelt werden. Widerruf jederzeit möglich. Mehr in der <a href="datenschutz.html" target="_blank" style="text-decoration:underline">Datenschutzerklärung</a>.</span></label>
           <small data-err="dsgvo" class="full" style="font-family:var(--sans);font-size:12px;color:var(--chili-2)"></small>
         </div>
       </div>
@@ -544,7 +544,8 @@ async function submit(){
 }
 $('#toReq').addEventListener('click',()=>setTimeout(()=>{$('#fGuests').value=plan.guests;},0));
 </script>
-<script src="assets/config.js?v=5"></script>
-<script src="assets/forms.js?v=5"></script>
+<script src="assets/consent.js?v=1"></script>
+<script src="assets/config.js?v=6"></script>
+<script src="assets/forms.js?v=6"></script>
 </body>
 </html>

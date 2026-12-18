@@ -226,7 +226,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div><div class="kicker">Udupi Oota · Das Festessen</div><h2>Ein ganzes Fest<br><em>auf einem Blatt.</em></h2></div>
-      <p>In Udupi wird zum Fest auf dem Bananenblatt serviert, Gang für Gang und an festem Platz. Fahren Sie über das Blatt oder spielen Sie die Servier-Reihenfolge ab.</p>
+      <p>In Udupi wird zum Fest auf dem Bananenblatt serviert, Gang für Gang und an festem Platz. Unser Bananenblatt-Menü gibt es <b>ab 30 Personen</b> – das Set-Menü passen wir auf Anfrage gern an. Fahren Sie über das Blatt oder spielen Sie die Servier-Reihenfolge ab.</p>
     </div>
     <div class="leaf-wrap">
       <div class="leaf" id="leaf">
@@ -331,7 +331,7 @@
           <div class="field full"><span>Format</span>
             <div class="choice" id="fFmt">
               <label><input type="radio" name="format" value="Buffet"><span>Buffet</span></label>
-              <label><input type="radio" name="format" value="Bananenblatt-Menü"><span>Bananenblatt-Menü</span></label>
+              <label><input type="radio" name="format" value="Bananenblatt-Menü"><span>Bananenblatt-Menü (ab 30 Pers.)</span></label>
               <label><input type="radio" name="format" value="Büro-Lunch"><span>Büro-Lunch</span></label>
               <label><input type="radio" name="format" value="Fingerfood"><span>Fingerfood</span></label>
               <label><input type="radio" name="format" value="Beratung"><span>Weiß ich noch nicht</span></label>
@@ -434,19 +434,18 @@ $('#occList').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLe
   cur=(cur+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+OCC.length)%OCC.length;renderOcc();$(`#occList [data-i="${cur}"]`).focus();});
 renderOcc();
 
-/* Bananenblatt: Servier-Reihenfolge eines Udupi-Festessens */
+/* Bananenblatt-Menü (Set-Menü laut Restaurant, ab 30 Personen) */
 const LEAF=[
-  {n:'Salz',dv:'उप्पु',d:'Eine Prise Salz kommt immer zuerst, oben links auf das Blatt.',x:118,y:196,r:9,f:'#ffffff'},
-  {n:'Pickle',dv:'उप्पिनकायि',d:'Scharf eingelegte Mango oder Zitrone, ein kleiner Klecks voller Kraft.',x:170,y:172,r:14,f:'#c8461d'},
-  {n:'Kosambari',dv:'कोसंबरि',d:'Frischer Linsensalat mit Gurke, Kokos und Zitrone.',x:240,y:150,r:22,f:'#d7c25a'},
-  {n:'Palya',dv:'पल्या',d:'Trocken gebratenes Gemüse mit Kokosraspeln und Senfsaat.',x:322,y:132,r:24,f:'#9cae3c'},
-  {n:'Chutney',dv:'चटनी',d:'Kokos-Chutney, frisch gemahlen, mild und cremig.',x:404,y:118,r:19,f:'#e9eccd'},
-  {n:'Happala',dv:'हप्पळ',d:'Knuspriger Papad, groß wie ein Teller und hauchdünn.',x:510,y:122,r:36,f:'#ead39a'},
-  {n:'Anna – Reis',dv:'अन्न',d:'Dampfender Reis in der Mitte des Blatts, die Basis für alles Weitere.',x:410,y:262,r:58,f:'url(#rice)'},
-  {n:'Sambar',dv:'साम्बार',d:'Linsen-Gemüse-Eintopf mit Tamarinde, wird über den Reis gegeben.',x:520,y:275,r:34,f:'url(#sambar)'},
-  {n:'Rasam',dv:'रसम्',d:'Dünne, pfeffrige Suppe mit Tomate, zum zweiten Reisgang.',x:300,y:286,r:28,f:'url(#rasam)'},
-  {n:'Payasa',dv:'पायस',d:'Süßer Milchreis- oder Linsenpudding mit Kardamom und Cashews.',x:628,y:186,r:30,f:'url(#pay)'},
-  {n:'Majjige',dv:'मज्जिगे',d:'Gewürzte Buttermilch zum Abschluss, kühlend und bekömmlich.',x:712,y:134,r:22,f:'url(#cup)'},
+  {n:'Kosambari',dv:'कोसंबरि',d:'Frischer, knackiger südindischer Salat mit Linsen, Gurke, Kokosnuss und einem Hauch Zitrone.',x:240,y:150,r:22,f:'#d7c25a'},
+  {n:'Sagu',dv:'सागु',d:'Südindisches Gemüse-Curry mit Kartoffeln, Karotten, Erbsen, Kokosnuss und aromatischen Gewürzen.',x:322,y:132,r:24,f:'#d9a441'},
+  {n:'Sambar',dv:'साम्बार',d:'Traditionelle Linsensuppe mit Gemüse, Tamarinde und Gewürzen – herzhaft, würzig und leicht säuerlich.',x:520,y:275,r:34,f:'url(#sambar)'},
+  {n:'Rasam',dv:'रसम्',d:'Würzig-säuerliche Suppe aus Tomaten, Tamarinde, Pfeffer und aromatischen Gewürzen.',x:300,y:286,r:28,f:'url(#rasam)'},
+  {n:'Sona-Masoori-Reis',dv:'अन्न',d:'Leichter, aromatischer Mittelkornreis aus Südindien – weich und locker, ideal zu Sambar und Rasam.',x:410,y:262,r:58,f:'url(#rice)'},
+  {n:'Poori',dv:'पूरी',d:'Rundes Fladenbrot aus Weizenteig, in heißem Öl goldbraun frittiert und schön aufgegangen.',x:712,y:150,r:30,f:'#d8a15a'},
+  {n:'Kadle Sukha',dv:'कडले सुक्का',d:'Schwarze Kichererbsen mit frischer Kokosnuss und aromatischen Gewürzen.',x:404,y:118,r:20,f:'#5b3a24'},
+  {n:'Payasa',dv:'पायस',d:'Dessert aus Milch, Zucker und Reis oder Fadennudeln, verfeinert mit Kardamom und Nüssen.',x:628,y:200,r:28,f:'url(#pay)'},
+  {n:'Happala',dv:'हप्पळ',d:'Knuspriges, dünnes Papadam aus Linsenmehl, frittiert oder geröstet.',x:510,y:122,r:36,f:'#ead39a'},
+  {n:'Achar',dv:'अचार',d:'Würzige Pickle-Beilage aus eingelegtem Gemüse oder Obst mit Öl, Chili und Gewürzen.',x:170,y:172,r:14,f:'#c8461d'},
 ];
 const g=$('#spots');
 g.innerHTML=LEAF.map((s,i)=>`<g class="spot" data-i="${i}" tabindex="0" role="button" aria-label="${s.n}">

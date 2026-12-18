@@ -264,8 +264,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--gold
         <span class="no">02</span>
         <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 34C12 14 40 10 55 18 52 36 30 48 3 34Z"/><path d="M3 34C20 30 38 24 55 18"/><circle cx="22" cy="24" r="3"/><circle cx="32" cy="22" r="3"/><circle cx="30" cy="34" r="5"/></svg>
         <h3>Bananenblatt</h3>
-        <p>Das traditionelle Festessen aus Udupi, am Platz serviert, Gang für Gang. Das Highlight für Hochzeiten und Familienfeste.</p>
-        <ul><li>Serviert am Tisch</li><li>Traditionelle Reihenfolge</li><li>Mit Service-Team</li></ul>
+        <p>Das traditionelle Festessen aus Udupi, am Platz serviert, Gang für Gang – von Kosambari über Sambar und Rasam bis Payasa.</p>
+        <ul><li>Ab 30 Personen</li><li>10 Gänge, traditionelle Reihenfolge</li><li>Set-Menü, auf Anfrage anpassbar</li></ul>
         <button class="pick" type="button">Dieses Format wählen</button>
       </article>
       <article class="fmt rv d2" data-fmt="Büro-Lunch">
@@ -360,7 +360,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--gold
           <div class="field full"><span>Format</span>
             <div class="choice" id="fFmt">
               <label><input type="radio" name="format" value="Buffet"><span>Buffet</span></label>
-              <label><input type="radio" name="format" value="Bananenblatt-Menü"><span>Bananenblatt-Menü</span></label>
+              <label><input type="radio" name="format" value="Bananenblatt-Menü"><span>Bananenblatt-Menü (ab 30 Pers.)</span></label>
               <label><input type="radio" name="format" value="Büro-Lunch"><span>Büro-Lunch</span></label>
               <label><input type="radio" name="format" value="Fingerfood"><span>Fingerfood</span></label>
               <label><input type="radio" name="format" value="Beratung"><span>Weiß ich noch nicht</span></label>
@@ -442,7 +442,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--gold
   <div class="legal"><span>© 2026 Nithyanand · Frankfurt am Main</span><span><a href="impressum.html" style="display:inline">Impressum</a> · <a href="datenschutz.html" style="display:inline">Datenschutz</a></span></div>
 </footer>
 
-<script src="assets/menu-data.js?v=5"></script>
+<script src="assets/menu-data.js?v=6"></script>
 <script src="assets/site.js?v=4"></script>
 <script>
 const {$,$$}=NY;
@@ -455,25 +455,35 @@ $('#fmtRow').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!
   document.getElementById('planer').scrollIntoView({behavior:'smooth'});});
 
 /* ---------- Planer ---------- */
-const PCATS=CATS.filter(c=>['veg','chicken','lamm','fisch','brot'].includes(c.id));
-$('#plCats').innerHTML=PCATS.map(c=>`<div class="pl-cat"><h4>${c.de}<small>${c.id==='brot'?'Beilage':'Hauptgericht'}</small></h4><div class="opts">${c.items.map(it=>
+/* Planer-Auswahl = Mittagskarte + alle Gerichte, die nur auf der Abendkarte stehen (doppelte nur einmal) */
+const _norm=s=>String(Array.isArray(s)?s[1]:s).toLowerCase().replace(/hühnchen|murg/g,'chicken').replace(/lamb|gosht/g,'lamm').replace(/mattar/g,'matar').replace(/[^a-z]/g,'');
+const _seen=new Set(CATS.flatMap(c=>c.items.map(it=>_norm(it[1]))));
+const _plus=id=>((ABEND_CATS.find(c=>c.id===id)||{}).items||[]).filter(it=>!_seen.has(_norm(it[1]))&&it[7]!=null);
+const _NEU={N1:'chicken',N2:'veg',N3:'veg',N4:'chicken',N5:'veg'};
+const _merge=(lid,aid)=>{const c=CATS.find(x=>x.id===lid),neu=(CATS.find(x=>x.id==='neu')||{items:[]}).items.filter(it=>_NEU[it[0]]===lid);return {...c,items:[...c.items,...neu,..._plus(aid)]};};
+const _only=(aid,de,en)=>({id:aid,de,en,items:_plus(aid)});
+const SIDE=new Set(['brot','a-reis','a-snacks','a-dessert']);
+const PCATS=[_only('a-snacks','Vorspeisen & Snacks','Starters & snacks'),_only('a-tandoori','Tandoori','Tandoori'),
+  _merge('veg','a-veg'),_merge('chicken','a-chicken'),_merge('lamm','a-lamm'),_merge('fisch','a-kueste'),
+  _only('a-reis','Reisgerichte','Rice dishes'),{...CATS.find(x=>x.id==='brot')},_only('a-dessert','Desserts','Desserts')].filter(c=>c.items.length);
+$('#plCats').innerHTML=PCATS.map(c=>`<div class="pl-cat"><h4>${c.de}<small>${SIDE.has(c.id)?(c.id==='a-snacks'?'Vorspeise':c.id==='a-dessert'?'Nachspeise':'Beilage'):'Hauptgericht'}</small></h4><div class="opts">${c.items.map(it=>
   `<button type="button" class="opt" data-no="${it[0]}" data-cat="${c.id}" aria-pressed="false">${it[6].v?'<i class="v" title="vegetarisch"></i>':''}${Array.isArray(it[1])?it[1][0]:it[1]}${it[6].s?'<span class="c" title="scharf">✺</span>':''}</button>`).join('')}</div></div>`).join('');
 const NAME={};PCATS.forEach(c=>c.items.forEach(it=>NAME[it[0]]={n:Array.isArray(it[1])?it[1][0]:it[1],cat:c.id,v:!!it[6].v}));
 const target=g=>g<=25?3:g<=60?4:g<=120?5:6;
-$('#plCats').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const no=+b.dataset.no;
+$('#plCats').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const no=b.dataset.no;
   plan.sel.has(no)?plan.sel.delete(no):plan.sel.add(no);b.setAttribute('aria-pressed',plan.sel.has(no));updateSheet();});
 const range=$('#guests');
 range.addEventListener('input',()=>{plan.guests=+range.value;$('#gOut').textContent=plan.guests;$('#fGuests').value=plan.guests;updateSheet();});
 $('#vegSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plan.veg=+b.dataset.v;$$('#vegSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateSheet();});
 function updateSheet(){
   range.style.setProperty('--p',((plan.guests-10)/290*100)+'%');
-  const mains=[...plan.sel].filter(n=>NAME[n].cat!=='brot'), breads=[...plan.sel].filter(n=>NAME[n].cat==='brot');
+  const mains=[...plan.sel].filter(n=>!SIDE.has(NAME[n].cat)), breads=[...plan.sel].filter(n=>NAME[n].cat==='brot');
   const t=target(plan.guests), veg=mains.filter(n=>NAME[n].v).length, meat=mains.length-veg;
   $('#sFmt').textContent=plan.fmt||'Noch offen';$('#sG').textContent=plan.guests;
   $('#sC').textContent=`${mains.length} / ${t}`;
   const bar=$('#sBar');bar.style.width=Math.min(100,mains.length/t*100)+'%';bar.classList.toggle('ok',mains.length>=t);
   $('#sB').textContent=`ca. ${Math.ceil(plan.guests*1.5/5)*5} Stück`;
-  $('#sList').innerHTML=plan.sel.size?[...plan.sel].map(n=>`<li>${NAME[n].n}<small>${NAME[n].cat==='brot'?'Brot':NAME[n].v?'veg.':''}</small></li>`).join(''):'<li class="empty">Noch nichts ausgewählt …</li>';
+  $('#sList').innerHTML=plan.sel.size?[...plan.sel].map(n=>`<li>${NAME[n].n}<small>${NAME[n].cat==='brot'?'Brot':SIDE.has(NAME[n].cat)?'':NAME[n].v?'veg.':''}</small></li>`).join(''):'<li class="empty">Noch nichts ausgewählt …</li>';
   let tip='';
   if(plan.veg===100&&meat) tip='Sie haben „nur vegetarisch“ gewählt, aber Fleischgerichte im Entwurf.';
   else if(plan.veg===50&&mains.length>=2&&(veg===0||meat===0)) tip='Tipp: Für „halb / halb“ mindestens ein vegetarisches und ein Fleischgericht wählen.';
